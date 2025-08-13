@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda Café Premium</title>
+    <link rel="stylesheet" href="estilopag.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+</head>
+<body>
+<h1>
+    COF POTTER
+    <img src="?auto=format&fit=crop&w=800&q=80">
+</h1>
+    <header>
+    <div class="logo">
+        <a href="pag.html" title="Página principal">
+            <i class="fas fa-house"></i>
+        </a>
+    </div>
+    <div class="menu">
+        <i class="fas fa-ellipsis-v" id="menu-btn"></i>
+        <ul id="menu-list">
+            <li><a href="Tiendacafe.html">Tienda de Cafe</a></li>
+            <li><a href="biblioteca.html">Biblioteca Virtual</a></li>
+        </ul>
+    </div>
+</header>
+
+<script>
+    // Mostrar / ocultar menú al hacer clic en los tres puntos
+    document.getElementById("menu-btn").addEventListener("click", function(){
+        document.getElementById("menu-list").classList.toggle("activo");
+    });
+</script>
+   
+<main>
+  <!-- Sección Cafés -->
+  <section id="cafes" tabindex="0">
+    <h2>Nuestros Cafés</h2>
+    <div class="cafes-grid" role="list">
+      <article class="cafe-card" role="listitem" tabindex="0" aria-label="Café Expreso">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Café Expreso" />
+        <div class="cafe-card-content">
+          <h3>Café Expreso</h3>
+          <p>Un clásico intenso y aromático para los amantes del sabor puro.</p>
+        </div>
+      </article>
+
+      <article class="cafe-card" role="listitem" tabindex="0" aria-label="Café Latte">
+        <img src="https://images.unsplash.com/photo-1522632216293-53b9e3c4c9aa?auto=format&fit=crop&w=800&q=80" alt="Café Latte" />
+        <div class="cafe-card-content">
+          <h3>Café Latte</h3>
+          <p>Delicioso café con leche cremosa y suave, ideal para cualquier momento.</p>
+          <div class="precio">L 25</div>
+        </div>
+      </article>
+
+      <article class="cafe-card" role="listitem" tabindex="0" aria-label="Café Americano">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Café Americano" />
+        <div class="cafe-card-content">
+          <h3>Café Americano</h3>
+          <p>Sabor ligero con cuerpo, perfecto para iniciar tu día con energía.</p>
+          <div class="precio">L 20</div>
+        </div>
+      </article>
+
+      <article class="cafe-card" role="listitem" tabindex="0" aria-label="Café Cappuccino">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Café Cappuccino" />
+        <div class="cafe-card-content">
+          <h3>Café Cappuccino</h3>
+          <p>Espuma cremosa y café fuerte, una combinación irresistible.</p>
+          <div class="precio">L 30</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sección Biblioteca Virtual -->
+  <section id="biblioteca" tabindex="0">
+    <h2>Biblioteca Virtual</h2>
+    <ul class="biblioteca-list" role="list">
+      <li role="listitem"><a href="https://es.wikipedia.org/wiki/Café" target="_blank" rel="noopener">Historia del Café</a></li>
+      <li role="listitem"><a href="https://www.coffeeresearch.org/coffee/science.htm" target="_blank" rel="noopener">Ciencia del Café</a></li>
+      <li role="listitem"><a href="https://www.ncausa.org/About-Coffee/How-to-Brew-Coffee" target="_blank" rel="noopener">Cómo Preparar un Buen Café</a></li>
+      <li role="listitem"><a href="https://www.baristahustle.com/" target="_blank" rel="noopener">Técnicas Avanzadas de Barista</a></li>
+      <li role="listitem"><a href="https://www.coffeeguide.org/" target="_blank" rel="noopener">Guía Mundial del Café</a></li>
+    </ul>
+  </section>
+
+  <!-- Sección Contacto -->
+  <section id="contacto" tabindex="0">
+    <h2>Contacto</h2>
+    <p>¿Tienes alguna duda o quieres hacer un pedido especial? Contáctanos a través de:</p>
+    <ul>
+      <li>Email: <a href="mailto:info@tiendadecafe.com">info@tiendadecafe.com</a></li>
+      <li>Teléfono: <a href="tel:+50499999999">+504 9999-9999</a></li>
+      <li>Dirección: Calle Principal #123, Tegucigalpa, Honduras</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Tienda de Café Premium - Todos los derechos reservados
+</footer>
+
+<script>
+  // Navegación suave y activar enlace actual
+  const links = document.querySelectorAll('nav a');
+
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const id = link.getAttribute('href').substring(1);
+      document.getElementById(id).scrollIntoView({behavior: 'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
